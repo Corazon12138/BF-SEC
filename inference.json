@@ -1,0 +1,11 @@
+{
+  "extent_rewards": {
+    "union": 1.0,
+    "vote2": 1.0,
+    "vote3_compact": 1.0,
+    "vote3_ambiguous": 1.0,
+    "vote3_both": 1.0
+  },
+  "boundary_seeds": ["pooled", "union", "vote2", "vote3"],
+  "morphology_seeds": ["pooled", "union", "vote2", "vote3"]
+}

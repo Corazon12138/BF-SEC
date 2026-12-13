@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
