@@ -18,10 +18,20 @@ SAM2_BUILD_CUDA=0 pip install 'git+https://github.com/facebookresearch/sam2.git'
 
 ## Run
 
-Use an nnU-Net-style 2D directory with `imagesTr/`, `labelsTr/`, and `imagesTs/`. Add `labelsTs/` for evaluation. Match image and mask IDs, with zero for background. For EndoVis, retain the official train/test split.
+The [`datasets/`](datasets/) directory contains empty templates for ISIC 2017, Kvasir-SEG, EndoVis, and Lung X-ray. Put the files in the corresponding folders:
+
+```text
+datasets/Kvasir-SEG/
+  imagesTr/  support images
+  labelsTr/  support masks
+  imagesTs/  query images
+  labelsTs/  query masks (optional; for evaluation)
+```
+
+Match image and mask IDs, with zero for background. For EndoVis, retain the official train/test split. Dataset files are not included or tracked by Git.
 
 ```bash
-python run.py --dataset-root /data/Kvasir-SEG \
+python run.py --dataset-root datasets/Kvasir-SEG \
   --sam2-checkpoint checkpoints/sam2_hiera_large.pt \
   --shots 5 --seed 2026 --evaluate --output outputs/kvasir
 ```
